@@ -43,7 +43,9 @@ namespace csharpDialog.WPF.Services
         public DialogResult ShowDialog(DialogConfiguration configuration)
         {
             _configuration = configuration;
-            DialogResult result = new DialogResult { ButtonPressed = "ok", Timestamp = DateTime.Now };
+            // With a choice to make, closing the window without making one is not button 1.
+            var unanswered = configuration.Buttons.Any(b => b.Action is "button2") ? "closed" : "ok";
+            DialogResult result = new DialogResult { ButtonPressed = unanswered, Timestamp = DateTime.Now };
 
             Application.Current?.Dispatcher.Invoke(() =>
             {
@@ -169,6 +171,20 @@ namespace csharpDialog.WPF.Services
                             okButton.IsEnabled = false;
                             Console.WriteLine($"[DEBUG] Button1 disabled (--button1disabled)");
                         }
+                    }
+
+                    var secondButton = _window.FindName("SecondButton") as Button;
+                    var button2 = configuration.Buttons.FirstOrDefault(b => b.Action is "button2");
+                    if (secondButton != null && button2 != null)
+                    {
+                        secondButton.Content = button2.Text;
+                        secondButton.Visibility = Visibility.Visible;
+                        secondButton.Click += (cs, ce) =>
+                        {
+                            result.ButtonPressed = "button2";
+                            _window.AllowClose = true;
+                            _window.Close();
+                        };
                     }
 
                     // Hide progress bar if not enabled

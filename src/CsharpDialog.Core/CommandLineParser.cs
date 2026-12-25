@@ -178,6 +178,9 @@ namespace csharpDialog.Core
                     case "--window":
                         config.Metadata["WindowMode"] = true;
                         break;
+                    case "--interactive":
+                        config.Metadata["InteractiveMode"] = true;
+                        break;
                     case "--autolaunch":
                         config.Metadata["AutoLaunchFirstRun"] = true;
                         break;
@@ -241,7 +244,8 @@ namespace csharpDialog.Core
             Console.WriteLine("  --firstrun               First-run mode with progress tracking");
             Console.WriteLine("  --fullscreen             Display in fullscreen mode");
             Console.WriteLine("  --kiosk                  Kiosk mode (fullscreen, no close button)");
-            Console.WriteLine("  --window                 Force GUI window mode (no fullscreen)");
+            Console.WriteLine("  --window                 Force GUI window mode (no fullscreen); the default");
+            Console.WriteLine("  --interactive            Use a text menu in the console instead of a window");
             Console.WriteLine("  --autolaunch             Auto-launch on first-run detection");
             Console.WriteLine("  --key <key>              Authorisation key, when policy requires one");
             Console.WriteLine("                           (prefer the DIALOG_AUTH_KEY environment variable)");

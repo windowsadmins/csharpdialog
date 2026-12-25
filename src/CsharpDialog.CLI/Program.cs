@@ -72,13 +72,23 @@ namespace csharpDialog.CLI
                     configuration.Topmost = true;
                 }
                 
-                // Initialize WPF if needed for fullscreen/kiosk/window scenarios OR command file monitoring
-                bool needsWpf = configuration.Metadata.ContainsKey("FullscreenMode") ||
-                               configuration.Metadata.ContainsKey("KioskMode") ||
-                               configuration.Metadata.ContainsKey("FirstRunMode") ||
-                               configuration.Metadata.ContainsKey("WindowMode") ||
-                               configuration.EnableCommandFile;  // WPF required for command file monitoring
-                
+                var surface = DialogLaunch.Choose(configuration, Environment.UserInteractive, Console.IsInputRedirected);
+                if (surface == DialogLaunch.Surface.Refused)
+                {
+                    var reason = configuration.Metadata.ContainsKey("InteractiveMode")
+                        ? "--interactive needs a console that can be typed into"
+                        : "No interactive desktop to show a window on; pass --window to open one anyway";
+                    FileLog.Error(reason);
+                    Console.Error.WriteLine($"Error: {reason}");
+                    Exit(1);
+                }
+
+                bool needsWpf = surface == DialogLaunch.Surface.Window;
+                if (needsWpf && !configuration.Metadata.ContainsKey("FullscreenMode"))
+                {
+                    configuration.Metadata["WindowMode"] = true;
+                }
+
                 IDialogService dialogService;
                 
                 if (needsWpf)
@@ -166,7 +176,7 @@ namespace csharpDialog.CLI
                 Console.WriteLine($"Timestamp: {result.Timestamp}");
                 
                 // Exit with appropriate code
-                Exit(result.ButtonPressed == "ok" || result.ButtonPressed == "button1" ? 0 : 1);
+                Exit(DialogLaunch.ExitCodeFor(result.ButtonPressed));
             }
             catch (Exception ex)
             {

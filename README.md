@@ -77,7 +77,7 @@ dotnet "src\CsharpDialog.CLI\bin\Debug\net10.0-windows\dialog.dll" --title "Hell
 
 ### Usage
 
-A dialog window opens with `--window`, `--fullscreen`, `--kiosk`, `--firstrun` or `--commandfile`; without one of these the dialog is shown in the console.
+A dialog opens in a window by default. `--interactive` shows a text menu in the console instead. Where there is no interactive desktop, such as a service session, a command without `--window`, `--fullscreen`, `--kiosk`, `--firstrun` or `--commandfile` exits 1 with a message.
 
 Basic usage:
 ```bash
