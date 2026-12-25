@@ -27,6 +27,10 @@ namespace csharpDialog.WPF.Services
         // click) or immediately on a runtime "button1: enable" command.
         // swiftDialog --button1disabled parity.
         private bool _closeLocked = false;
+        // List commands sent before the window has loaded (the Cimian monitor adds
+        // its rows before ShowDialog), replayed once the list panel exists.
+        private readonly List<Command> _earlyListCommands = new();
+        private bool _listReady = false;
 
         public event EventHandler<CommandReceivedEventArgs>? CommandReceived;
         public bool IsCommandMonitoringActive => _commandMonitor?.IsMonitoring ?? false;
@@ -81,17 +85,19 @@ namespace csharpDialog.WPF.Services
                 _closeLocked = configuration.Button1Disabled;
                 _window.Closing += (s, e) =>
                 {
-                    if (_closeLocked && !_window.AllowClose)
+                    if ((_closeLocked || isKiosk) && !_window.AllowClose)
                     {
                         e.Cancel = true;
-                        Console.WriteLine($"[DEBUG] Close prevented - button1disabled lock active");
+                        Console.WriteLine($"[DEBUG] Close prevented - button1disabled or kiosk lock active");
                     }
                 };
+
+                System.Windows.Input.KeyEventHandler? keyHandler = null;
 
                 if (configuration.HideDefaultKeyboardAction || !string.IsNullOrEmpty(configuration.QuitKey))
                 {
                     var quitKey = configuration.QuitKey;
-                    _window.PreviewKeyDown += (s, e) =>
+                    keyHandler = (s, e) =>
                     {
                         // Quit key: Ctrl+<char> closes the dialog (Windows analog
                         // of swiftDialog's Cmd-based --quitkey).
@@ -122,6 +128,7 @@ namespace csharpDialog.WPF.Services
                             }
                         }
                     };
+                    _window.PreviewKeyDown += keyHandler;
                 }
 
                 // Wait for window to load before accessing content elements
@@ -230,6 +237,14 @@ namespace csharpDialog.WPF.Services
                         }
                     }
                     
+                    lock (_earlyListCommands)
+                    {
+                        _listReady = true;
+                        foreach (var command in _earlyListCommands)
+                            ProcessListItemCommand(command);
+                        _earlyListCommands.Clear();
+                    }
+
                     Console.WriteLine($"[DEBUG] Window loaded and ready for commands");
                 };
 
@@ -274,21 +289,11 @@ namespace csharpDialog.WPF.Services
                     Console.WriteLine($"[DEBUG] Showing dialog in fullscreen mode with blurred overlay");
                     var overlay = new FullscreenOverlayWindow();
                     overlay.HostDialog(_window);
-                    
-                    // In kiosk mode, disable close button
-                    if (isKiosk)
-                    {
-                        _window.Closing += (s, e) =>
-                        {
-                            // Prevent closing in kiosk mode unless explicitly allowed
-                            if (_window.DialogResult != true)
-                            {
-                                e.Cancel = true;
-                                Console.WriteLine($"[DEBUG] Close prevented - kiosk mode active");
-                            }
-                        };
-                    }
-                    
+
+                    // The overlay holds keyboard focus, so the keys arrive there
+                    if (keyHandler != null)
+                        overlay.PreviewKeyDown += keyHandler;
+
                     overlay.ShowDialog();
                 }
                 else
@@ -450,6 +455,18 @@ namespace csharpDialog.WPF.Services
 
         public async Task<bool> ProcessCommandAsync(Command command)
         {
+            if (command.Type.Equals("listitem", StringComparison.OrdinalIgnoreCase))
+            {
+                lock (_earlyListCommands)
+                {
+                    if (!_listReady)
+                    {
+                        _earlyListCommands.Add(command);
+                        return true;
+                    }
+                }
+            }
+
             if (_window == null) return false;
 
             await _window.Dispatcher.InvokeAsync(() =>

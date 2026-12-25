@@ -216,6 +216,9 @@ namespace csharpDialog.CLI
                 configuration.Metadata["FullscreenMode"] = true;
                 configuration.Metadata["KioskMode"] = true;
                 
+                // The WPF service shows nothing without an Application instance
+                InitializeWpfIfNeeded();
+
                 // Create dialog service (WPF for first-run, console otherwise)
                 var dialogService = DialogServiceFactory.CreateDialogService(configuration);
                 

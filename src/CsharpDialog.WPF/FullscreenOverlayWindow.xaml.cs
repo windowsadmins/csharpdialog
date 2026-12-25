@@ -127,9 +127,22 @@ namespace csharpDialog.WPF
             };
 
             // Handle dialog closing
+            var dialogClosed = false;
             dialog.Closed += (s, e) =>
             {
+                dialogClosed = true;
                 this.Close();
+            };
+
+            // The overlay is what the user sees, so closing it (Alt+F4) asks the
+            // dialog to close and lets the dialog's close lock decide.
+            this.Closing += (s, e) =>
+            {
+                if (dialogClosed)
+                    return;
+
+                e.Cancel = true;
+                Dispatcher.BeginInvoke(new Action(dialog.Close));
             };
             
             // When overlay closes, close the hidden dialog too

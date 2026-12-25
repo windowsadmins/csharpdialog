@@ -17,6 +17,8 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{0AB3BF05
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CsharpDialog.Core.Tests", "tests\CsharpDialog.Core.Tests\CsharpDialog.Core.Tests.csproj", "{1C144E5C-FBB2-4C22-A8DD-FA1222BB23CA}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CsharpDialog.WPF.Tests", "tests\CsharpDialog.WPF.Tests\CsharpDialog.WPF.Tests.csproj", "{A7D12990-8A21-47A0-B0E8-006ED7ADF853}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -87,6 +89,18 @@ Global
 		{1C144E5C-FBB2-4C22-A8DD-FA1222BB23CA}.Release|x64.Build.0 = Release|Any CPU
 		{1C144E5C-FBB2-4C22-A8DD-FA1222BB23CA}.Release|x86.ActiveCfg = Release|Any CPU
 		{1C144E5C-FBB2-4C22-A8DD-FA1222BB23CA}.Release|x86.Build.0 = Release|Any CPU
+		{A7D12990-8A21-47A0-B0E8-006ED7ADF853}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A7D12990-8A21-47A0-B0E8-006ED7ADF853}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A7D12990-8A21-47A0-B0E8-006ED7ADF853}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{A7D12990-8A21-47A0-B0E8-006ED7ADF853}.Debug|x64.Build.0 = Debug|Any CPU
+		{A7D12990-8A21-47A0-B0E8-006ED7ADF853}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{A7D12990-8A21-47A0-B0E8-006ED7ADF853}.Debug|x86.Build.0 = Debug|Any CPU
+		{A7D12990-8A21-47A0-B0E8-006ED7ADF853}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A7D12990-8A21-47A0-B0E8-006ED7ADF853}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A7D12990-8A21-47A0-B0E8-006ED7ADF853}.Release|x64.ActiveCfg = Release|Any CPU
+		{A7D12990-8A21-47A0-B0E8-006ED7ADF853}.Release|x64.Build.0 = Release|Any CPU
+		{A7D12990-8A21-47A0-B0E8-006ED7ADF853}.Release|x86.ActiveCfg = Release|Any CPU
+		{A7D12990-8A21-47A0-B0E8-006ED7ADF853}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -97,5 +111,6 @@ Global
 		{151DDE5A-F3B3-407B-BB38-9936FC749908} = {827E0CD3-B72D-47B6-A68D-7590B98EB39B}
 		{3A243B13-7033-4E2D-AE66-E004587AF936} = {827E0CD3-B72D-47B6-A68D-7590B98EB39B}
 		{1C144E5C-FBB2-4C22-A8DD-FA1222BB23CA} = {0AB3BF05-4346-4AA6-1389-037BE0695223}
+		{A7D12990-8A21-47A0-B0E8-006ED7ADF853} = {0AB3BF05-4346-4AA6-1389-037BE0695223}
 	EndGlobalSection
 EndGlobal

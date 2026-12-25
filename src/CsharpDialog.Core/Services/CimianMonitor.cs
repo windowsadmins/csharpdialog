@@ -644,12 +644,12 @@ public class CimianMonitor : IDisposable
 
             var startInfo = new ProcessStartInfo(exePath)
             {
-                Arguments = "--auto-run",
+                Arguments = "--auto",
                 UseShellExecute = false,
                 CreateNoWindow = true
             };
 
-            FileLog.Info($"Starting {exePath} --auto-run");
+            FileLog.Info($"Starting {exePath} --auto");
             _cimianProcess = Process.Start(startInfo);
             if (_cimianProcess != null)
             {
