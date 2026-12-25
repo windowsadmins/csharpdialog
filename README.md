@@ -42,7 +42,7 @@ Pass `--tab run`, `--tab logs` or `--tab prefs` to open on a given tab.
 
 ### Prerequisites
 
-- .NET 9.0 or later
+- .NET 10 SDK to build from source (release packages are self-contained)
 - Windows 10/11
 
 ### Building from Source
@@ -59,42 +59,39 @@ For enterprise environments with code signing requirements:
 
 ```powershell
 # Build and sign with enterprise certificate
-.\sign-build.ps1 -All
+.\build.ps1 -All
 
-# Or build and sign separately
-.\sign-build.ps1 -Build
-.\sign-build.ps1 -Sign
+# Or build and package without signing
+.\build.ps1 -Build -Msi -Pkg
 ```
 
-**Note**: Signing requires the the configured signing certificate to be available in the certificate store.
+**Note**: Signing requires the certificate named by the `SIGNING_CERT_CN` environment variable to be in the certificate store. Building the MSI requires `cimipkg` from [cimian-pkg](https://github.com/windowsadmins/cimian-pkg) on `PATH` or in `tools\`.
 
 ### Running in Restricted Environments
 
-If executable files are blocked by security policies, use the PowerShell launcher:
+If executable files are blocked by security policies, run the DLL directly:
 
 ```powershell
-# Use the PowerShell launcher script
-.\csharpdialog.ps1 --title "Hello" --message "World"
-
-# Or run the DLL directly
-dotnet "src\csharpDialog.CLI\bin\Debug\net9.0\csharpDialog.CLI.dll" --title "Hello" --message "World"
+dotnet "src\CsharpDialog.CLI\bin\Debug\net10.0-windows\dialog.dll" --title "Hello" --message "World"
 ```
 
 ### Usage
 
+A dialog window opens with `--window`, `--fullscreen`, `--kiosk`, `--firstrun` or `--commandfile`; without one of these the dialog is shown in the console.
+
 Basic usage:
 ```bash
 # Simple message dialog
-csharpdialog --title "Hello" --message "Welcome to csharpDialog!"
+dialog --title "Hello" --message "Welcome to csharpDialog!"
 
 # Confirmation dialog
-csharpdialog --title "Confirm Action" --message "Are you sure?" --button1 "Yes" --button2 "No"
+dialog --title "Confirm Action" --message "Are you sure?" --button1 "Yes" --button2 "No"
 
 # Custom styling
-csharpdialog --title "Styled Dialog" --message "Custom colors and fonts" --backgroundcolor "#f0f0f0" --textcolor "#333333" --fontsize 14
+dialog --title "Styled Dialog" --message "Custom colors and fonts" --backgroundcolor "#f0f0f0" --textcolor "#333333" --fontsize 14
 
 # With timeout
-csharpdialog --title "Auto-close" --message "This will close in 10 seconds" --timeout 10
+dialog --title "Auto-close" --message "This will close in 10 seconds" --timeout 10
 ```
 
 ## Command Line Options
@@ -112,8 +109,7 @@ csharpdialog --title "Auto-close" --message "This will close in 10 seconds" --ti
 ### Progress & Status
 | Option | Description | Example |
 |--------|-------------|---------|
-| `--progressbar` | Enable progress bar | `--progressbar` |
-| `--progress` | Set progress percentage (0-100) | `--progress 50` |
+| `--progress` | Show the progress bar and set its percentage (0-100) | `--progress 50` |
 | `--progresstext` | Progress description text | `--progresstext "Step 2 of 4"` |
 
 ### List Items
@@ -205,7 +201,7 @@ dialog --title "Title" --message "Message" --button1text "OK"
 
 #### Progress Dialog
 ```powershell
-dialog --title "Processing" --message "Please wait..." --progressbar --progress 50 --progresstext "Step 2 of 4"
+dialog --title "Processing" --message "Please wait..." --progress 50 --progresstext "Step 2 of 4"
 ```
 
 #### List Items
@@ -263,18 +259,19 @@ quit
 
 ### Status Values
 
-- `none` - No indicator
+- `none` - Gray circle
 - `wait` - Orange circle (waiting)
 - `pending` - Blue spinning indicator (in progress)
-- `success` - Green checkmark (completed)
-- `fail` - Red X (failed)
-- `error` - Red exclamation (error)
+- `success` - Green circle (completed)
+- `fail` - Red circle (failed)
+- `error` - Red circle (error)
 
 ### Exit Codes
 
 - `0` - Button 1 clicked (primary action)
 - `2` - Button 2 clicked (secondary action)
 - `1` - Error or window closed
+- `30` - Key authorisation required
 
 ### Logging
 
@@ -292,7 +289,7 @@ $process = Start-Process dialog -ArgumentList @("--commandfile", $file) -PassThr
 
 #### Fullscreen vs Kiosk
 - **Fullscreen**: User can close, shows blurred background
-- **Kiosk**: User CANNOT close, requires `quit` command, shows blurred background
+- **Kiosk**: User cannot close it from the title bar or Alt+F4; the button, a `quit` command, the quit key or a timeout closes it (add `--button1disabled` to disable the button), shows blurred background
 
 #### List Item Updates
 Match the `title` exactly when updating:
@@ -407,11 +404,12 @@ dotnet test
 ```
 csharpdialog/
 ├── src/
-│   ├── csharpDialog.Core/       # Shared library
-│   ├── csharpDialog.CLI/        # Command-line interface
-│   └── csharpDialog.WPF/        # WPF GUI components
-├── tests/                       # Unit tests (planned)
-├── docs/                        # Documentation (planned)
+│   ├── CsharpDialog.Core/       # Shared library
+│   ├── CsharpDialog.CLI/        # Command-line interface
+│   ├── CsharpDialog.WPF/        # WPF GUI components
+│   └── CsharpDialog.App/        # Managed Notifications Dialog
+├── tests/                       # Unit tests
+├── docs/                        # Documentation
 └── README.md
 ```
 
@@ -422,7 +420,7 @@ We welcome contributions! Please see [CONTRIBUTING.md](CONTRIBUTING.md) for guid
 ### Development Setup
 
 1. Clone the repository
-2. Install .NET 9.0 SDK
+2. Install .NET 10 SDK
 3. Open in Visual Studio Code or Visual Studio
 4. Run `dotnet restore` to restore packages
 
@@ -432,19 +430,19 @@ csharpDialog now supports first-run device setup monitoring, similar to how swif
 
 ```bash
 # Auto-launch for first-run scenarios
-csharpdialog --autolaunch
+dialog --autolaunch
 
 # Fullscreen Cimian progress monitoring
-csharpdialog --firstrun --cimian --fullscreen --title "Setting up your device"
+dialog --firstrun --cimian --fullscreen --title "Setting up your device"
 
 # Kiosk mode (user cannot close)
-csharpdialog --kiosk --cimian --title "Device Configuration"
+dialog --kiosk --cimian --title "Device Configuration"
 ```
 
 **Workflow:**
 1. New Windows device completes OOBE
 2. User signs in with Entra ID
-3. csharpDialog auto-launches in fullscreen
+3. Your deployment tooling starts `dialog --autolaunch` (the package registers no startup entry), which opens fullscreen
 4. Shows real-time progress of Cimian software installations (Chrome, Zoom, PaperCut, etc.)
 5. User waits for completion before proceeding
 
@@ -485,8 +483,8 @@ For complete documentation on icon management, extraction, and best practices, s
 - [ ] Sound notifications
 - [ ] JSON configuration files
 - [ ] PowerShell module
-- [ ] MSI installer
-- [ ] Unit tests
+- [x] MSI installer
+- [x] Unit tests
 - [ ] Documentation site
 
 ## Inspiration
@@ -500,7 +498,6 @@ MIT License - see [LICENSE](LICENSE) for details.
 ## Support
 
 - Create an [issue](https://github.com/windowsadmins/csharpdialog/issues) for bug reports or feature requests
-- Join the discussion in [Discussions](https://github.com/windowsadmins/csharpdialog/discussions)
 
 ---
 
