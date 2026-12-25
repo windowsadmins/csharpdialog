@@ -130,6 +130,33 @@ public class DialogWindowTests
         Assert.Equal("button1", result.ButtonPressed);
     }
 
+    private static DialogConfiguration TwoButtons()
+    {
+        var config = Config("WindowMode");
+        config.Buttons.Add(new DialogButton { Text = "Yes", Action = "button1" });
+        config.Buttons.Add(new DialogButton { Text = "No", Action = "button2" });
+        return config;
+    }
+
+    [Fact]
+    public void SecondButtonCanBePressed()
+    {
+        var (result, leftOpen) = Run(TwoButtons(), _ => ((Button)LogicalTreeHelper.FindLogicalNode(
+            (FrameworkElement)Find<ProgressDialogWindow>()!.Content, "SecondButton"))
+            .RaiseEvent(new RoutedEventArgs(ButtonBase.ClickEvent)));
+
+        Assert.False(leftOpen);
+        Assert.Equal("button2", result.ButtonPressed);
+    }
+
+    [Fact]
+    public void ClosingAChoiceWithoutAnsweringIsNotButton1()
+    {
+        var (result, _) = Run(TwoButtons(), _ => Find<ProgressDialogWindow>()!.Close());
+
+        Assert.Equal("closed", result.ButtonPressed);
+    }
+
     // Window.Close() is what Alt+F4 ends up calling on the focused window.
     [Theory]
     [InlineData(false)]

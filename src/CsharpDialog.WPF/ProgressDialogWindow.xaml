@@ -92,6 +92,12 @@
         
         <!-- Footer Button -->
         <StackPanel Grid.Row="4" Orientation="Horizontal" HorizontalAlignment="Right" Margin="20,0,20,20">
+            <Button x:Name="SecondButton"
+                   FontSize="13"
+                   Padding="32,8"
+                   MinWidth="90"
+                   Margin="0,0,8,0"
+                   Visibility="Collapsed"/>
             <Button x:Name="OkButton"
                    Content="OK" 
                    FontSize="13"

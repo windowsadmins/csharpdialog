@@ -152,7 +152,7 @@ public sealed partial class RunPage : Page
     // ── Helpers ────────────────────────────────────────────────────
 
     /// <summary>
-    /// dialog.exe exits 0 for OK or button 1 and 1 for anything else, including button 2 and
+    /// dialog.exe exits 0 for OK or button 1, 2 for button 2 and 1 for anything else, including
     /// the timeout, so a non-zero exit from a test dialog is a choice, not a failure.
     /// </summary>
     private void UpdateResultBanner()

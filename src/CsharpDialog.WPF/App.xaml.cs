@@ -40,7 +40,7 @@ public partial class App : Application
         dialogWindow.Closed += (s, args) =>
         {
             var result = dialogWindow.GetDialogResult();
-            int exitCode = result.ButtonPressed == "ok" || result.ButtonPressed == "button1" ? 0 : 1;
+            int exitCode = DialogLaunch.ExitCodeFor(result.ButtonPressed);
             FileLog.Info($"Exiting with code {exitCode}");
             Environment.Exit(exitCode);
         };
