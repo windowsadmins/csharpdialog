@@ -19,8 +19,8 @@ Write-Host "Starting user onboarding workflow..."
 $process = Start-Process $dialog -ArgumentList @(
     "--fullscreen",
     "--commandfile", "`"$commandFile`"",
-    "--title", "Welcome to Your New Device",
-    "--message", "We're setting up your device with everything you need. This will take about 10 minutes.",
+    "--title", "`"Welcome to Your New Device`"",
+    "--message", "`"We're setting up your device with everything you need. This will take about 10 minutes.`"",
     "--progressbar",
     "--height", "1000"
 ) -PassThru -NoNewWindow

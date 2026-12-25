@@ -21,8 +21,8 @@ Write-Host "User will NOT be able to close this until we send the 'quit' command
 $process = Start-Process $dialog -ArgumentList @(
     "--kiosk",
     "--commandfile", "`"$commandFile`"",
-    "--title", "Critical System Configuration",
-    "--message", "Your device is being configured. Please do not turn off your computer.",
+    "--title", "`"Critical System Configuration`"",
+    "--message", "`"Your device is being configured. Please do not turn off your computer.`"",
     "--progressbar"
 ) -PassThru -NoNewWindow
 
