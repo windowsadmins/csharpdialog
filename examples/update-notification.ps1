@@ -45,8 +45,8 @@ if ($LASTEXITCODE -eq 0) {
     
     $process = Start-Process $dialog -ArgumentList @(
         "--commandfile", "`"$commandFile`"",
-        "--title", "Installing Updates",
-        "--message", "Installing updates. Your device may restart when complete.",
+        "--title", "`"Installing Updates`"",
+        "--message", "`"Installing updates. Your device may restart when complete.`"",
         "--progressbar"
     ) -PassThru -NoNewWindow
     

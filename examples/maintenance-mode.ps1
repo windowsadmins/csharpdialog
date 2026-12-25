@@ -19,8 +19,8 @@ Write-Host "Entering maintenance mode..."
 $process = Start-Process $dialog -ArgumentList @(
     "--fullscreen",
     "--commandfile", "`"$commandFile`"",
-    "--title", "System Maintenance in Progress",
-    "--message", "Critical system maintenance is being performed. Please do not power off your device.",
+    "--title", "`"System Maintenance in Progress`"",
+    "--message", "`"Critical system maintenance is being performed. Please do not power off your device.`"",
     "--progressbar"
 ) -PassThru -NoNewWindow
 

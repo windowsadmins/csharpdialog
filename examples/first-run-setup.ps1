@@ -19,8 +19,8 @@ Write-Host "Starting first-run device setup..."
 $process = Start-Process $dialog -ArgumentList @(
     "--kiosk",
     "--commandfile", "`"$commandFile`"",
-    "--title", "Setting Up Your Device",
-    "--message", "Please wait while we configure your new device. This is a one-time setup process.",
+    "--title", "`"Setting Up Your Device`"",
+    "--message", "`"Please wait while we configure your new device. This is a one-time setup process.`"",
     "--progressbar"
 ) -PassThru -NoNewWindow
 

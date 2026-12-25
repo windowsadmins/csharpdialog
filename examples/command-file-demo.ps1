@@ -16,8 +16,8 @@ Remove-Item $commandFile -Force -ErrorAction SilentlyContinue
 
 # Launch dialog with command file monitoring
 $process = Start-Process $dialog -ArgumentList @(
-    "--title", "Live Update Demo",
-    "--message", "Watch as this dialog updates in real-time...",
+    "--title", "`"Live Update Demo`"",
+    "--message", "`"Watch as this dialog updates in real-time...`"",
     "--progressbar",
     "--commandfile", "`"$commandFile`""
 ) -PassThru -NoNewWindow

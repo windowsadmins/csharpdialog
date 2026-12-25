@@ -27,8 +27,8 @@ Write-Host "Starting software installation tracker..."
 # Launch dialog
 $process = Start-Process $dialog -ArgumentList @(
     "--commandfile", "`"$commandFile`"",
-    "--title", "Installing Software",
-    "--message", "Installing required applications. This may take several minutes...",
+    "--title", "`"Installing Software`"",
+    "--message", "`"Installing required applications. This may take several minutes...`"",
     "--progressbar",
     "--height", "900"
 ) -PassThru -NoNewWindow

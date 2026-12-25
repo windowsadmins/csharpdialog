@@ -287,7 +287,7 @@ Earlier builds logged under `ManagedUtilities`. The first run of a new build mov
 #### Using Command Files
 Always start your command file process in a separate thread:
 ```powershell
-$process = Start-Process dialog -ArgumentList @("--commandfile", $file) -PassThru -NoNewWindow
+$process = Start-Process dialog -ArgumentList @("--commandfile", "`"$file`"") -PassThru -NoNewWindow
 ```
 
 #### Fullscreen vs Kiosk
