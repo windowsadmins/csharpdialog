@@ -47,3 +47,6 @@ jobs:
 
       - name: Test
         run: dotnet test tests/CsharpDialog.Core.Tests/CsharpDialog.Core.Tests.csproj --configuration Release --verbosity minimal
+
+      - name: Test dialog windows
+        run: dotnet test tests/CsharpDialog.WPF.Tests/CsharpDialog.WPF.Tests.csproj --configuration Release --verbosity minimal

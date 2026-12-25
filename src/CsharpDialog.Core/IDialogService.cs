@@ -194,7 +194,6 @@ namespace csharpDialog.Core
             Console.WriteLine($"[DEBUG] CreateDialogService - useWpf: {useWpf}");
             Console.WriteLine($"[DEBUG] Platform: {Environment.OSVersion.Platform}");
             
-#if WINDOWS
             if (useWpf && Environment.OSVersion.Platform == PlatformID.Win32NT)
             {
                 try
@@ -240,7 +239,6 @@ namespace csharpDialog.Core
                 
                 Console.WriteLine("[DEBUG] Falling back to console service");
             }
-#endif
             
             return new ConsoleDialogService();
         }
