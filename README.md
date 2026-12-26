@@ -413,6 +413,10 @@ csharpdialog/
 └── README.md
 ```
 
+## Documentation
+
+The [wiki](https://github.com/windowsadmins/csharpdialog/wiki) is published from the [`wiki/`](wiki) folder. Change a page there by pull request; edits made directly on the wiki are overwritten.
+
 ## Contributing
 
 We welcome contributions! Please see [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
